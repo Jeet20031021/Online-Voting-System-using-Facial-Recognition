@@ -1,0 +1,241 @@
+ /* Configure Tailwind for Inter font */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    background-color: #f7f9fb;
+}
+
+/* -------------------- DASHBOARD LAYOUT STYLES -------------------- */
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #3f51b5; /* Primary color */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+.menu-icon {
+    font-size: 24px;
+    cursor: pointer;
+    margin-right: 20px;
+}
+/* Ensure links are visible and tappable on all devices */
+.navbar .right a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+    text-decoration: none; /* Added to ensure link is styled correctly */
+    color: white; /* Added to ensure link color is correct */
+}
+.navbar .right a:hover {
+    background-color: #5c6bc0;
+}
+
+
+/* -------------------- SIDEBAR STYLES -------------------- */
+
+/* Sidebar */
+.sidebar {
+    height: 100%;
+    width: 0; /* Hidden by default */
+    position: fixed;
+    z-index: 999;
+    top: 0;
+    left: 0;
+    background-color: #3f51b5; /* Primary color */
+    overflow-x: hidden;
+    padding-top: 60px;
+    transition: 0.3s;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+    padding-bottom: 20px;
+    /* Added overflow-y scroll for long menus on small screens */
+    overflow-y: auto; 
+}
+
+/* **RESPONSIVE ENHANCEMENT 1: Sidebar width on small screens** */
+.sidebar-open {
+    /* Set a slightly smaller width on phones to leave a little margin */
+    width: 220px; 
+}
+
+/* Close Button (important for mobile UX) */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 36px;
+    margin-left: 50px;
+    color: white;
+    cursor: pointer;
+}
+.sidebar h3 {
+    color: #FFC107; /* Accent color */
+    padding: 10px 15px 5px 15px;
+    font-size: 0.8em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+.sidebar ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+.sidebar li a {
+    padding: 10px 15px;
+    text-decoration: none;
+    font-size: 16px;
+    color: white;
+    display: block;
+    transition: 0.2s;
+}
+.sidebar li a:hover {
+    background-color: #5c6bc0;
+}
+
+/* **MEDIA QUERY FOR LARGER SCREENS (e.g., Tablets and Desktops)** */
+@media (min-width: 768px) {
+    
+    /* Reset Navbar responsiveness */
+    .navbar {
+        padding: 0 40px; /* More padding on larger screens */
+    }
+
+    /* **RESPONSIVE ENHANCEMENT 2: Standard Sidebar Width** */
+    .sidebar-open {
+        width: 250px; /* Restore the original wider width */
+    }
+
+    /* **RESPONSIVE ENHANCEMENT 3: Persistently Open Sidebar on Desktop** */
+    /* This section assumes the sidebar is permanently open on desktop, which is a common dashboard pattern. */
+    /* If you still want it hidden by default, remove this block. */
+    .sidebar {
+        width: 250px; /* Always visible width on desktop */
+        padding-top: 80px; /* Adjusted padding to look better */
+    }
+
+    /* Hide the close button and menu icon on desktop since the sidebar is always open */
+    .menu-icon,
+    .close-btn {
+        display: none;
+    }
+
+    /* Adjust the Main Content to account for the always-open sidebar */
+    .main-content {
+        margin-left: 250px; /* Content is permanently shifted */
+        padding: 30px; /* More breathing room */
+    }
+    
+    /* Remove the shift class logic for desktop */
+    .main-content-shifted {
+        margin-left: 250px; /* Overrides the previous class on desktop */
+    }
+}
+
+
+/* -------------------- MAIN CONTENT STYLES -------------------- */
+
+.main-content {
+    margin-top: 60px; /* Space for the fixed navbar */
+    padding: 20px;
+    transition: margin-left 0.3s;
+}
+.main-content-shifted {
+    /* **RESPONSIVE ENHANCEMENT 4: Shift amount matches mobile sidebar width** */
+    margin-left: 220px; 
+}
+
+
+/* -------------------- PROFILE PICTURE STYLES -------------------- */
+
+.profile-container {
+    text-align: center;
+    padding: 10px 0 20px 0;
+}
+
+.profile-pic {
+    width: 60px; 
+    height: 60px;
+    z-index: 4;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #FFC107;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    display: block;
+    margin: 0 auto 10px auto;
+}
+
+.user-name {
+    color: white;
+    font-weight: bold;
+    font-size: 0.8em;
+    margin: 0;
+}
+
+
+/* -------------------- FORM SPECIFIC STYLES -------------------- */
+
+.step-container {
+    transition: opacity 0.3s ease-in-out;
+}
+.file-upload-label {
+    /* **RESPONSIVE ENHANCEMENT 5: Make file label a block element for better tapping on mobile** */
+    display: block; 
+    padding: 15px; /* Added padding to make it a touch target */
+    border: 1px dashed #d1d5db; /* Example styling for a drag-and-drop area */
+    border-radius: 0.5rem;
+    cursor: pointer;
+    text-align: center;
+    background-color: #ffffff;
+} 
+
+.file-upload-label:hover{
+    background-color: #f9fafb; /* hover:bg-gray-50 */
+}
+.file-input {
+    display: none;
+}
+
+.custom-input {
+    /* w-full */
+    width: 100%;
+
+    /* p-3 */
+    padding: 0.75rem; 
+
+    /* border */
+    border-width: 1px;
+    border-style: solid;
+
+    /* border-gray-300 */
+    border-color: #d1d5db; 
+
+    /* rounded-lg */
+    border-radius: 0.5rem; 
+
+    /* shadow-sm */
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+
+    /* **RESPONSIVE ENHANCEMENT 6: Focus ring for accessibility** */
+    outline: none; /* Remove default outline */
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.custom-input:focus {
+    border-color: #3f51b5; /* Primary color as focus ring */
+    box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.5); /* Custom focus ring effect */
+}

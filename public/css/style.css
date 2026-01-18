@@ -1,0 +1,137 @@
+/* General Setup */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+/* Main Card Container */
+.voter-card {
+    max-width: 800px;
+    width: 100%;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Header Styling */
+.card-header {
+    background-color: #fff; /* Keep header background white */
+    padding: 15px 20px;
+    margin: 0;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Grid for Details */
+.details-grid {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Individual Row Styling */
+.detail-row {
+    display: flex;
+    /* Ensure the borders align nicely */
+    border-bottom: 1px solid #e0e0e0; 
+}
+
+/* Remove bottom border for the last row */
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+/* Label (Left Column) Styling */
+.label {
+    flex: 1; /* Takes up 50% of the space initially */
+    padding: 10px 20px;
+    font-weight: 500;
+    background-color: #f7f7f7; /* Light grey for un-highlighted rows */
+    border-right: 1px solid #e0e0e0;
+    line-height: 1.4;
+    color: #333;
+    /* To vertically align content to the top of the cell */
+    display: flex;
+    align-items: flex-start;
+}
+
+/* Highlighted Label (Blue Row) Styling */
+.label-blue {
+    background-color: #dbe9ff; /* Light blue background as in the image */
+}
+
+/* Value (Right Column) Styling */
+.value {
+    flex: 1; /* Takes up 50% of the space initially */
+    padding: 10px 20px;
+    font-weight: bold;
+    color: #000;
+    line-height: 1.4;
+    /* To vertically align content to the top of the cell */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+/* Styling for the smaller Devnagari text */
+.value span {
+    font-weight: normal; /* Less bold for the secondary language text */
+    font-size: 0.9em;
+    color: #555;
+    margin-top: 2px;
+}
+
+/* ------------------ Responsiveness ------------------ */
+
+/* Tablet View (e.g., widths between 600px and 800px) */
+@media (max-width: 800px) {
+    .voter-card {
+        /* Allow it to breathe more on smaller screens */
+        max-width: 95%; 
+    }
+}
+
+/* Mobile View (e.g., widths up to 600px) - Stacking layout */
+@media (max-width: 600px) {
+    /* Stack the label and value vertically */
+    .detail-row {
+        flex-direction: column;
+    }
+
+    /* Adjust Label (Key) Styling */
+    .label {
+        flex: none; /* No longer taking up 50% of the space */
+        width: 100%;
+        border-right: none; /* Remove right border */
+        border-bottom: 1px dashed #ccc; /* Add a bottom separator */
+        padding-bottom: 5px; /* Less padding on bottom */
+    }
+
+    /* Adjust Value Styling */
+    .value {
+        flex: none; /* No longer taking up 50% of the space */
+        width: 100%;
+        font-weight: 500; /* Reduce font-weight in mobile for better readability */
+        padding-top: 5px; /* Less padding on top */
+    }
+    
+    /* Make the entire row background consistent in mobile view */
+    .detail-row:nth-child(odd) .label {
+         background-color: #f7f7f7;
+    }
+    .detail-row:nth-child(even) .label {
+         background-color: #dbe9ff;
+    }
+
+    /* Special adjustment for the blue rows to keep the blue background visually */
+    .label-blue, .detail-row:nth-child(odd) .label-blue {
+        background-color: #dbe9ff;
+    }
+}
